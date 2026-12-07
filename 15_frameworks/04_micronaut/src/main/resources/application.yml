@@ -1,0 +1,6 @@
+# Configuration Micronaut (YAML : équivalent hiérarchique du .properties)
+micronaut:
+  application:
+    name: todo
+  server:
+    port: 8080

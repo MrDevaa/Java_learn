@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Configuration JPA : une "unité de persistance" = une base de données + ses entités.
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <persistence-unit name="bibliotheque" transaction-type="RESOURCE_LOCAL">
+        <!-- Les classes @Entity gérées -->
+        <class>fr.cours.bibliotheque.Auteur</class>
+        <class>fr.cours.bibliotheque.Livre</class>
+
+        <properties>
+            <!-- Connexion à la base (H2 en mémoire) -->
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:bibliotheque;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- Créer les tables au démarrage à partir des entités -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+
+            <!-- Afficher le SQL généré, joliment formaté -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.highlight_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+</persistence>
