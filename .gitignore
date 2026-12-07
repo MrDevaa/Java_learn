@@ -1,0 +1,33 @@
+# Fichiers compilés
+*.class
+
+# Dossiers de build Maven / Gradle
+target/
+build/
+.gradle/
+
+# Fichiers générés par les projets du cours
+contacts.csv
+
+# Vaadin
+node_modules/
+frontend/generated/
+src/main/bundles/
+vite.generated.ts
+vite.config.ts
+package.json
+package-lock.json
+tsconfig.json
+types.d.ts
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# Système
+.DS_Store
+Thumbs.db
